@@ -162,6 +162,7 @@ body {
   object-fit: cover;
   aspect-ratio: 16 / 9;
 }
+.card-figure figcaption a { color: inherit; text-underline-offset: 3px; }
 .card-figure figcaption {
   margin-top: .35rem;
   font-size: .85rem;
