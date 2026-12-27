@@ -94,7 +94,7 @@ body {
 /* Brand header */
 .brand {
   position: fixed;
-  z-index: 40;
+  z-index: 51;
   left: 1rem;
   top: 1rem;
 }
@@ -226,3 +226,23 @@ body {
 .contact-form button:hover { filter: brightness(.9); }
 
 
+
+.brand-mark {
+  background: radial-gradient(circle closest-side,white 95%,transparent 97%);
+  mask-image:linear-gradient(white,white),url('/assets/overview-lens.png');
+  mask-size:100% 100%,106% 105%;
+  mask-position:center,50% 15%;
+  mask-repeat:no-repeat;
+  mask-composite:subtract;
+}
+#contact { scroll-margin-top: 5rem; }
+#explore {
+  position:fixed; z-index:51; top:1rem; right:1rem;
+  font:600 14px system-ui; color:white; background:#071315da;
+  border:1px solid #ffffff75; border-radius:9px; padding:10px 15px;
+  cursor:pointer;
+}
+#explore:hover {border-color:white}
+body.exploring {overflow:hidden}
+.exploring #earth-track,.exploring .viewport-mask,.exploring .logo-frame {visibility:hidden}
+#map {background: center/cover url('/assets/sundarbans.webp')}

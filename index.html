@@ -1,125 +1,136 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Overview Solutions</title>
-    <meta name="description" content="Overview Solutions – see systems from above." />
-    <link href="https://unpkg.com/maplibre-gl@3.6.1/dist/maplibre-gl.css" rel="stylesheet" />
-    <script src="https://unpkg.com/maplibre-gl@3.6.1/dist/maplibre-gl.js"></script>
-    <link rel="stylesheet" href="./styles.css?v=9" />
-  </head>
-  <body>
-    <!-- Continuous satellite map backdrop -->
-    <div id="map" aria-hidden="true"></div>
-
-    <!-- Long scroll area to drive camera movement -->
-    <main id="earth-track" aria-label="Earth imagery scrolling track">
-      <section class="card-stream" aria-label="About Overview Solutions">
-        <article class="card left large">
-          <h3>The Overview Effect</h3>
-          <figure class="card-figure">
-            <img src="./aurora-australis.jpg" alt="Green southern lights tracing Earth’s horizon beneath the International Space Station and its solar panels" />
-            <figcaption><a href="https://www.esa.int/ESA_Multimedia/Images/2012/03/Aurora_Australis_as_seen_from_the_ISS">Aurora Australis</a> · ESA/NASA · <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a></figcaption>
-          </figure>
-          <p>The <strong>"Overview Effect"</strong> is a term collectively coined by a number of astronauts who have seen Earth from space. 
-            It describes the cognitive shift that happens when we see Earth from above. 
-            Inspired by this concept, we decided to build a company around it - pursuing projects that align with the spirit of making sense of the world from above. 
-            <br><br>Through the use of satellites, drones, and other Earth Observation technologies, we build data‑rich visual experiences of our world. This gives our clients a high‑level overview of their systems and how they work, and helps them make better decisions.</p>
-        </article>
-        <article class="card right large">
-          <h3>Our Background</h3>
-          <figure class="card-figure">
-            <img src="./drones.avif" alt="Remotely operated drone inspecting power lines" />
-          </figure>
-          <p>We combine the practices of Electrical Engineering, Video Game Development, and Data Science to identify emerging technologies that meet business needs. 
-            From bringing vendors and use-case leads to the table, we develop systems from concept, through prototyping, mission development, data pipelines, operations,cybersecurity, training, and deployment to deliver on our clients' critical needs.</p>
-        </article>
-        <article class="card left large">
-          <h3>Our Mission</h3>
-          <figure class="card-figure">
-            <img src="./anthroposcene.png" alt="Aerial landscape symbolizing the Anthropocene and Earth systems" />
-          </figure>
-          <p>As we progress further into the Anthroposcene, the state of our planet is becoming ever more important to understand and communicate. 
-            By largely focusing on energy systems at the largest and smallest scales, our mission is to take a First Principles approach to understanding the nature of how we scale power grids, utilities, and manmade systems with respect to our natural resources.</p>
-        </article>
-        <article class="card center large" id="contact">
-          <h3>Contact Us</h3>
-          <p>Tell us about your project and we’ll be in touch.</p>
-          <form class="contact-form" id="contactForm" action="https://formsubmit.co/adam@overview.solutions" method="POST" target="_blank">
-            <input type="hidden" name="_subject" value="Website Contact – Overview Solutions" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" id="formTimestamp" name="_timestamp" value="" />
-            
-            <!-- Honeypot fields: hidden from humans, but bots will likely fill them -->
-            <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" />
-            <div class="hp-field">
-              <label for="website">Website</label>
-              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
-            </div>
-            <div class="hp-field">
-              <label for="company">Company Name</label>
-              <input id="company" name="company_name" type="text" tabindex="-1" autocomplete="off" />
-            </div>
-            
-            <div class="field">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" autocomplete="name" required />
-            </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" required />
-            </div>
-            <div class="field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
-            </div>
-            <div class="actions">
-              <button type="submit">Send Message</button>
-            </div>
-          </form>
-          <ul class="contact-list">
-            <li><a class="tel" href="tel:+16143279229">(614) 327-9229</a></li>
-            <li><span>Columbus, OH</span></li>
-          </ul>
-        </article>
-      </section>
-      <div class="scroll-spacer"></div>
-      <footer class="page-end">
-        <div class="content">
-          <h2>Overview Solutions LLC</h2>
-          <p>Seeing systems from above.</p>
-          <p class="hint">Scroll to fly across the planet.</p>
-        </div>
-      </footer>
-    </main>
-
-    <!-- Black dimmer with a circular transparent hole to simulate a window viewport -->
-    <div class="viewport-mask" aria-hidden="true"></div>
-
-    <!-- Logo frame overlay (placed above the mask for the window look) -->
-    <img
-      class="logo-frame"
-      src="./drive-download-20250810T114339Z-1-001/v2_logo_Black_transparent.png"
-      alt="Overview Solutions logo frame"
-      draggable="false"
-    />
-
-    <!-- Brand and minimal nav -->
-    <header class="brand">
-      <div class="brand-inner">
-        <img class="brand-mark" src="./drive-download-20250810T114339Z-1-001/v2_logo_White_transparent.png" alt="OVR" />
-        <div class="brand-text">
-          <h1>Overview Solutions</h1>
-          <p>Seeing systems from above</p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Overview Solutions builds interactive maps and monitoring tools for infrastructure, land and water.">
+  <title>Overview Solutions · Seeing systems from above</title>
+  <link rel="canonical" href="https://overview.solutions/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Overview Solutions · Seeing systems from above">
+  <meta property="og:description" content="Interactive maps and monitoring tools for infrastructure, land and water.">
+  <meta property="og:url" content="https://overview.solutions/">
+  <meta property="og:image" content="https://overview.solutions/assets/sundarbans.webp">
+  <link rel="icon" href="/assets/mark.png">
+  <link rel="preload" href="/assets/Manrope.ttf" as="font" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/site.js"></script>
+</head>
+<body id="home">
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="diag" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<a href="#projects" class="skip">Skip to projects</a>
+<header class="mast frame" id="top">
+  <a href="/" class="brand"><span class="symbol" aria-hidden="true"></span>Overview Solutions</a>
+  <nav aria-label="Primary">
+    <a href="#approach">Approach</a><a href="#projects">Projects</a><a href="#isv">ISV</a><a href="#collaborate">Collaborate</a>
+    <a href="#personal">EarthAdam</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="mission">
+    <div class="lookingGlass">
+      <img id="orb" alt="A Landsat view of the waterways of the Sundarbans" src="/assets/sundarbans.webp" fetchpriority="high" draggable="false">
+      <img id="ambient" src="/assets/sundarbans.webp" alt="">
+      <img id="lens" src="/assets/overview-lens.png" alt="" width="1626" height="1542" fetchpriority="high">
+    </div>
+    <div class="horizon frame">
+      <div class="lead">
+        <h1 id="mission">Seeing systems <br>from above<span>.</span></h1>
+        <div class="buttons">
+          <a href="#projects" class="textbtn">Explore projects <svg class="down" aria-hidden="true"><use href="#next"/></svg></a>
+          <a href="/looking-glass/" class="textbtn">Interactive map <svg aria-hidden="true"><use href="#next"/></svg></a>
         </div>
       </div>
-    </header>
-
-    
-
-    <script src="./script.js"></script>
-  </body>
-  </html>
-
-
+      <div class="viewerBar" role="group" aria-label="Looking Glass imagery">
+        <button class="circle" aria-label="Previous view" id="prev"><svg class="back"><use href="#next"/></svg></button>
+        <div class="location" aria-live="polite" aria-atomic="true"><span id="viewNo">01 / 03</span><strong id="viewName">Sundarbans delta</strong></div>
+        <button class="circle" aria-label="Next view" id="nextView"><svg><use href="#next"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="approach frame" id="approach" aria-labelledby="effect-title">
+    <figure>
+      <img src="/assets/aurora-australis.jpg" alt="Green southern lights tracing Earth’s horizon beneath the International Space Station and its solar panels" width="1024" height="679" loading="lazy">
+      <figcaption><a href="https://www.esa.int/ESA_Multimedia/Images/2012/03/Aurora_Australis_as_seen_from_the_ISS">Aurora Australis</a> · ESA/NASA · <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a></figcaption>
+    </figure>
+    <div>
+      <span class="eyebrow"><i></i>Our approach</span>
+      <h2 id="effect-title">The overview effect</h2>
+      <p>Overview Solutions takes its name from the overview effect, a cognitive shift some astronauts experience when they see Earth from space. On her first mission, <a href="https://www.nasa.gov/centers-and-facilities/johnson/the-overview-effect-astronaut-perspectives-from-25-years-in-low-earth-orbit/">NASA astronaut Nicole Stott</a> was eager to spot Florida from orbit. Over time, her sense of home grew to include the whole planet.</p>
+      <p>Our maps invite a similar change in perspective. Trace a power line across a valley on a map built from drone imagery. Zoom in on a single pole and open the original photograph to inspect its hardware.</p>
+      <a class="textbtn" href="#collaborate">Work with us <svg class="down" aria-hidden="true"><use href="#next"/></svg></a>
+    </div>
+  </section>
+  <section id="projects" class="work frame">
+    <div class="eyebrow"><i></i>Public view</div>
+    <div class="sectionHead"><h2>Featured projects</h2><span class="meta" id="featuredRange"></span></div>
+    <p class="sectionIntro">We turn drone surveys into orthomosaics and elevation models. Weekly flights let construction teams track progress. On farms, the same mapping techniques show where water collects in a field.</p>
+    <div class="cards" id="cards"></div>
+    <section id="isv" aria-labelledby="isv-title">
+      <div class="eyebrow"><i></i>Volunteer work</div>
+      <div class="sectionHead"><h2 id="isv-title">IEEE Smart Village</h2><span class="meta" id="villageRange"></span></div>
+      <p class="sectionIntro">Compare solar generation with village demand, trace power lines near project sites or read the engineering guides at <a href="https://isv.wiki/" target="_blank" rel="noopener noreferrer">ISV.wiki<svg aria-hidden="true"><use href="#diag"/></svg></a>.</p>
+      <div class="cards" id="villageCards"></div>
+    </section>
+    <section id="collaborate" aria-labelledby="collaborate-title">
+      <div class="invitation">
+        <div class="eyebrow"><i></i>Ways to collaborate</div>
+        <h2 id="collaborate-title">A solarpunk approach to Earth observation</h2>
+        <p>We’re looking for partners who want to put technology to work restoring the places they care for. Our focus is non-military Earth observation, combining satellite imagery, drone surveys and emerging sensors with local ecological knowledge.</p>
+        <dl>
+          <div><dt>Land stewards</dt><dd>Choose a place to monitor and tell us what recovery would look like there.</dd></div>
+          <div><dt>Ecologists</dt><dd>Pair species surveys and field recordings with habitat maps to develop and test biodiversity indices.</dd></div>
+          <div><dt>Engineers</dt><dd>Build low-impact sensors that track ecosystem health without disturbing the wildlife we’re there to study.</dd></div>
+        </dl>
+        <a class="primary" href="mailto:adam@overview.solutions?subject=Earth%20observation%20collaboration">Propose a collaboration <svg aria-hidden="true"><use href="#diag"/></svg></a>
+      </div>
+      <figure>
+        <img src="/assets/sundarbans.webp" alt="Tidal channels branching through the mangrove forests of the Sundarbans" loading="lazy">
+        <figcaption>
+          <span>Satellite images can show where a forest is growing back. Field recordings can tell us which birds are returning.</span>
+          <a href="https://science.nasa.gov/earth/earth-observatory/sundarbans-bangladesh-7028/" class="meta">Sundarbans delta · NASA Landsat <svg aria-hidden="true"><use href="#diag"/></svg></a>
+        </figcaption>
+      </figure>
+    </section>
+    <details class="directory" id="repositories" hidden>
+      <summary>Public repositories <span id="repoCount"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="repoGroups" id="repoGroups"></div>
+    </details>
+    <noscript><a class="textbtn" href="https://github.com/overview-solutions">Browse Overview Solutions on GitHub</a></noscript>
+    <aside id="concept" hidden>
+      <span class="meta">Design concept</span>
+      <span id="conceptStatus">Exploratory design · No site approval</span>
+    </aside>
+    <section id="personal" aria-labelledby="personal-title">
+      <div>
+        <span class="eyebrow"><i></i>Personal work</span>
+        <h2 id="personal-title">Adam Sauer</h2>
+        <p class="summary">Explore Circaevum, Bonsai Data and Thinking in 3D alongside Adam’s essays and hackathon collaborations.</p>
+      </div>
+      <div class="personalLinks">
+        <a class="textbtn" href="https://circaevum.com/">Circaevum</a>
+        <a class="textbtn" href="https://www.youtube.com/@THINKINGin3D">Thinking in 3D</a>
+        <a class="textbtn" href="https://medium.com/@UpAndAdam">Essays</a>
+        <a class="textbtn" href="https://devpost.com/EarthAdam">Hackathons</a>
+      </div>
+    </section>
+  </section>
+  <section class="contact frame" id="contact">
+    <div><span class="eyebrow"><i></i>Contact</span><h2>Tell us about your site.</h2></div>
+    <div class="contactLinks">
+      <a href="/looking-glass/#contact" class="primary">Contact us <svg aria-hidden="true"><use href="#next"/></svg></a>
+      <a href="mailto:adam@overview.solutions" class="textbtn">adam@overview.solutions</a>
+    </div>
+  </section>
+</main>
+<footer class="frame"><span>© 2026 Overview Solutions LLC</span><a href="#contact">Contact</a><button id="credits">Image credits</button><a href="#home">Back to top ↑</a></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <button class="circle dismiss" aria-label="Close" autofocus><svg><use href="#close"/></svg></button>
+  <div id="body"></div>
+</dialog>
+</body></html>

@@ -5,6 +5,7 @@
 */
 
 const mapContainer = document.getElementById('map');
+const explore = document.getElementById('explore');
 let map;
 let introAnimating = false;
 let mapInteractive = false; // Track if map is in interactive mode
@@ -60,6 +61,7 @@ function initMap() {
   });
 
   map.once('load', () => {
+    if (explore) explore.hidden = false;
     if (typeof map.setPrefetchZoomDelta === 'function') {
       map.setPrefetchZoomDelta(3); // preload more tiles in scroll direction
     }
@@ -68,7 +70,7 @@ function initMap() {
       map.setPaintProperty('s2', 'raster-saturation', 0.35);
       map.setPaintProperty('s2', 'raster-contrast', 0.2);
       map.setPaintProperty('s2', 'raster-brightness-min', 0.02);
-      map.setPaintProperty('s2', 'raster-brightness-max', 1.05);
+      map.setPaintProperty('s2', 'raster-brightness-max', 1);
     } catch (e) {
       console.warn('Could not set raster style properties', e);
     }
@@ -132,8 +134,16 @@ function onScroll() {
 function enableMapInteraction() {
   if (!map) return;
   mapInteractive = true;
+  map.stop();
+  document.body.classList.add('exploring');
+  mapContainer.removeAttribute('aria-hidden');
+  if (explore) {
+    explore.textContent = 'Return to page';
+    explore.setAttribute('aria-pressed','true');
+  }
   mapContainer.style.pointerEvents = 'auto';
   map.dragPan.enable();
+  map.touchZoomRotate.enable();
   map.scrollZoom.enable();
   map.doubleClickZoom.enable();
   mapContainer.style.cursor = 'grab';
@@ -142,14 +152,27 @@ function enableMapInteraction() {
 function disableMapInteraction() {
   if (!map) return;
   mapInteractive = false;
+  document.body.classList.remove('exploring');
+  mapContainer.setAttribute('aria-hidden','true');
+  if (explore) {
+    explore.textContent = 'Explore map';
+    explore.setAttribute('aria-pressed','false');
+  }
   mapContainer.style.pointerEvents = 'none';
   map.dragPan.disable();
+  map.touchZoomRotate.disable();
   map.scrollZoom.disable();
   map.doubleClickZoom.disable();
   mapContainer.style.cursor = '';
   // Return to scroll position
   updateCamera();
 }
+
+explore?.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(mapInteractive) disableMapInteraction();
+  else enableMapInteraction();
+});
 
 // Click on map to enable interaction
 mapContainer.addEventListener('click', (e) => {
@@ -178,7 +201,7 @@ window.addEventListener('resize', updateCamera);
 
 // Initialize
 if (window.maplibregl) {
-  initMap();
+  try { initMap(); } catch { map = undefined; }
 } else {
   // If CDN fails, keep page usable
   console.warn('MapLibre failed to load');
