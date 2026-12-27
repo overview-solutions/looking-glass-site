@@ -159,8 +159,6 @@ body {
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
-  aspect-ratio: 16 / 9;
 }
 .card-figure figcaption a { color: inherit; text-underline-offset: 3px; }
 .card-figure figcaption {

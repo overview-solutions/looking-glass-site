@@ -149,8 +149,8 @@ el('concept').hidden=false;
 el('credits').onclick=()=>{
   const panel=show('Image credits','Overview Solutions');
   panel.append(tag('p','','The Overview Solutions mark, Earth at night and drone photo come from the Looking Glass site archive. Video previews come from Thinking in 3D.'),
-    link('Aurora Australis, as seen from the ISS · ESA/NASA, André Kuipers','https://www.esa.int/ESA_Multimedia/Images/2012/03/Aurora_Australis_as_seen_from_the_ISS'),
-    link('Aurora photograph · CC BY-SA 3.0 IGO','https://creativecommons.org/licenses/by-sa/3.0/igo/'),
+    link('Cosmic Kiss meets Nebra Sky Disc · NASA/ESA-M. Maurer','https://www.flickr.com/photos/matthiasmaurer/51960919162/'),
+    link('ISS Cupola photograph · CC BY 2.0 · resized','https://creativecommons.org/licenses/by/2.0/'),
     link('Sundarbans · NASA Earth Observatory / Landsat','https://science.nasa.gov/earth/earth-observatory/sundarbans-bangladesh-7028/'),
     link('Little Bahama Bank · NASA / ISS049-E-41356','https://science.nasa.gov/earth/earth-observatory/little-bahama-bank-89060/'),
     ...projects.filter(p=>p.creditUrl&&!p.videos).map(p=>link(p.credit,p.creditUrl)),
