@@ -378,9 +378,14 @@ dialog:has(.stories){max-width:min(850px,93vw);overflow:hidden}
 .contactLinks .textbtn{font-size:14px;color:var(--muted)}
 @media(max-width:760px){#personal .personalLinks{justify-content:flex-start}}
 
-#top .studioLink{margin-left:clamp(16px,3vw,46px);white-space:nowrap;color:var(--teal);border-color:#73d6c960}
+#top .studioActions{display:flex;align-items:center;white-space:nowrap;gap:clamp(12px,2vw,25px);margin-left:clamp(16px,3vw,46px)}
+#top .signIn{font-size:14px;font-weight:590;padding-block:10px}
+#top .signIn:hover{color:var(--teal)}
+#top .studioLink{color:var(--teal);border-color:#73d6c960}
 #top .studioLink svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.65;fill:none}
-@media(max-width:900px){#top .studioLink{margin-left:auto}#top nav{order:3;width:100%;margin:0;justify-content:space-between}#top{flex-wrap:wrap;row-gap:8px;padding-block:10px}}
-@media(max-width:500px){#top .studioLink{font-size:12px;padding:9px 11px;gap:6px}}
+@media(max-width:980px){#top .studioActions{margin-left:auto}#top nav{order:3;width:100%;margin:0;justify-content:space-between}#top{flex-wrap:wrap;row-gap:8px;padding-block:10px}}
+@media(max-width:500px){#top .signIn{font-size:12px}#top .studioLink{font-size:12px;padding:9px 11px;gap:6px}}
+@media(max-width:425px){#top .studioLink svg{display:none}#top .brand{font-size:16px;gap:6px}}
+@media(max-width:360px){#top .brand{font-size:15px}#top .brand .symbol{width:25px;height:25px}#top .studioLink{padding-inline:6px}}
 
 #openStudio{margin:0 0 25px;color:var(--teal);width:fit-content}

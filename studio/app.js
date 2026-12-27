@@ -220,7 +220,7 @@ async function save(single){
   label.append(name);
   const details=create('details'),summary=create('summary','Preparing files…'),files=create('ul');
   details.append(summary,files);
-  const text=create('p',hosted?'Upload a private copy to your Workbench account. Only the listed files and their relative paths are included.':'Save in this browser on this device. Download a scene file to move it elsewhere or keep a backup.');
+  const text=create('p',hosted?'Upload a private copy to your Workbench account. Only the listed files and their relative paths are included.':'Browser saves stay on this device. To keep a private copy online, download the .ovscene file, sign in to Workbench, then import and save it there.');
   const buttons=create('div','','actions');
   const commit=button(hosted?'Upload privately':'Save in browser',()=>write(false),'primary');
   const download=button('Download .ovscene',()=>write(true));
