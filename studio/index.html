@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-mode="local">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Open 3D objects, drape imagery on elevation grids and save layered map scenes in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="theme-color" content="#071721">
+<title>3D Studio · Overview Solutions</title>
+<link rel="icon" href="/assets/mark.png">
+<link rel="stylesheet" href="./style.css">
+
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+<symbol id="folder-icon" viewBox="0 0 24 24"><path d="M3 18V5a1 1 0 0 1 1-1h6l2.5 3H20a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="save-icon" viewBox="0 0 24 24"><path d="M3 4h14l4 4v12H3zM8 4v6h8V4M8 20v-6h8v6"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><path d="M3 3l18 18M5 8l-3 4q6 9 13 6M10 5q7-1 12 7l-3 4"/></symbol>
+<symbol id="terrain" viewBox="0 0 24 24"><path d="M2 19 10 4l8 15H2Zm13-6 3-5 5 11h-5M7 10l3 2 3-2"/></symbol>
+<symbol id="contour" viewBox="0 0 24 24"><path d="M2 8c11 0 8-6 19-5M2 14C13 14 9 7 22 8M2 20C15 20 10 13 22 13M14 21q3-4 8-3"/></symbol>
+<symbol id="river" viewBox="0 0 24 24"><path d="M14 2C2 8 25 8 11 15Q6 17 4 22M19 2C9 8 29 10 15 17q-4 2-5 5"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3V6ZM9 3v15m6-12v15"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+</svg>
+<header>
+  <a class="brand" href="/" aria-label="Overview Solutions home"><i></i><span>Overview Solutions</span></a>
+  <b>3D Studio</b>
+  <nav>
+    <button id="library"><svg><use href="#folder-icon"/></svg>Library</button>
+    <button id="import"><svg><use href="#upload"/></svg>Import</button>
+    <button id="save" class="primary" disabled><svg><use href="#save-icon"/></svg>Save</button>
+  </nav>
+</header>
+<main>
+  <div id="viewport">
+    <canvas id="scene" aria-label="3D scene. Drag to orbit, right-drag to pan and scroll to zoom."></canvas>
+    <div id="empty" hidden><h2>Start a scene</h2><p>Drop a 3D object or a map here.</p><button data-click="import">Choose files</button></div>
+    <div class="switch panel" role="group" aria-label="View angle">
+      <button data-view="orbit" aria-pressed="true"><svg><use href="#cube"/></svg>3D</button>
+      <button data-view="top" aria-pressed="false"><svg><use href="#map"/></svg>Plan</button>
+    </div>
+    <div class="tools panel">
+      <button data-view="north" aria-label="Face north" title="Face north"><svg class="north" viewBox="0 0 24 24"><path d="m12 2 7 19-7-4-7 4Z"/><path d="M12 2v15l7 4Z" fill="currentColor"/></svg>N</button>
+      <button data-view="fit" aria-label="Fit scene" title="Fit scene"><svg><use href="#fit"/></svg></button>
+      <button id="in" aria-label="Zoom in" title="Zoom in"><svg><use href="#plus"/></svg></button>
+      <button id="out" aria-label="Zoom out" title="Zoom out"><svg><use href="#minus"/></svg></button>
+    </div>
+    <div class="hint">Drag to orbit <i></i> Right-drag to pan <i></i> Scroll to zoom</div>
+    <div id="notice" role="status" hidden></div>
+  </div>
+  <aside class="panel">
+    <button id="fold" aria-expanded="true" aria-controls="layers">
+      <span><small id="eyebrow">Example scene</small><strong id="name">Estuary Island</strong></span><svg><use href="#down"/></svg>
+    </button>
+    <div id="layers">
+      <div class="row"><small id="count">Layers</small><button id="add" title="Add layer" aria-label="Add layer"><svg><use href="#plus"/></svg></button></div>
+      <div id="items"></div>
+      <div id="editing" hidden></div>
+      <div class="row foot"><button id="new">New scene</button><button id="demo">Example</button></div>
+    </div>
+  </aside>
+  <div id="drop" hidden>Drop files to import</div>
+</main>
+<footer><span id="where"></span><span id="meta"></span><a id="back" href="/#projects">Overview Solutions ↗</a></footer>
+<dialog id="modal" aria-labelledby="title">
+  <div class="row"><h2 id="title"></h2><button id="close-modal" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+  <div id="content"></div><p id="info" role="status"></p>
+</dialog>
+<template id="choose">
+  <div class="dropzone">
+    <svg><use href="#upload"/></svg><strong>Choose a model or a map</strong>
+    <div class="actions">
+      <label class="btn primary">Choose files<input type="file" id="files" multiple accept=".obj,.mtl,.png,.jpg,.jpeg,.webp,.asc,.json,.geojson,.ovscene" aria-label="Choose files"></label>
+      <label class="btn">Choose folder<input type="file" id="folder" webkitdirectory multiple aria-label="Choose folder"></label>
+    </div>
+  </div>
+  <div class="formats">
+    <strong>3D objects</strong><span>OBJ with its MTL and texture images. Unzip model exports first.</span>
+    <strong>3D maps</strong><span>Esri ASCII elevation grids (.asc), GeoJSON and PNG, JPEG or WebP imagery.</span>
+    <strong>Scenes</strong><span>Open a complete .ovscene file from another device.</span>
+  </div>
+  <p>Use a common coordinate system and units. Images stretch across the terrain grid. Check alignment before using a map.</p>
+  <p id="queue"></p>
+  <div class="actions"><button id="merge">Add to scene</button><button class="primary" id="replace">Open separately</button></div>
+</template>
+</body>
+</html>
